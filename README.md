@@ -22,7 +22,7 @@ Lightweight Python utilities for downloading Sentinel-2 L2A image time series th
 1) Clone and enter the project
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/sentinel2-timeseries-downloader.git
+git clone https://github.com/p-rubi/sentinel2-timeseries-downloader.git
 cd sentinel2-timeseries-downloader
 ```
 
@@ -96,3 +96,4 @@ Outputs:
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
