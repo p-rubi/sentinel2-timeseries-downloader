@@ -1,0 +1,61 @@
+# Sentinel-2 Timeseries Downloader Configuration Template
+# Copy this file to config.yaml and fill in your credentials
+
+# Get your access token from Sentinel Hub:
+# 1. Sign up at https://www.sentinel-hub.com/
+# 2. Go to User Settings > OAuth clients
+# 3. Create a new OAuth client and get your token
+access_token: "YOUR_SENTINEL_HUB_ACCESS_TOKEN_HERE"
+
+# Bounding box coordinates [minx, miny, maxx, maxy]
+# Example below is for a 25km x 25km area near Madrid, Spain (EPSG:32630)
+bbox: [430640, 4462120, 455640, 4487120]
+
+# Coordinate Reference System
+# Common options:
+#   - "http://www.opengis.net/def/crs/EPSG/0/32630" (UTM Zone 30N - Spain, UK, France)
+#   - "http://www.opengis.net/def/crs/EPSG/0/32633" (UTM Zone 33N - Central Europe)
+#   - "http://www.opengis.net/def/crs/EPSG/0/4326" (WGS84 - Lat/Lon)
+crs: "http://www.opengis.net/def/crs/EPSG/0/32630"
+
+# Maximum cloud coverage percentage (0-100)
+# Lower values = clearer images but fewer available dates
+max_cloud_coverage: 20
+
+# Target spatial resolution in meters
+# Sentinel-2 native resolutions: 10m (RGB), 20m (some bands), 60m (atmospheric)
+target_resolution: 10
+
+# Output directory for downloaded images
+output_dir: "output"
+
+# Maximum retry attempts for failed downloads
+max_retries: 3
+
+# Output filename template
+# Available variables: {date}
+output_filename_template: "sentinel2_{date}.tif"
+
+# Path to evalscript file
+# Available options in evalscripts/ folder:
+#   - evalscripts/true_color.js (RGB natural color)
+#   - evalscripts/ndvi.js (Normalized Difference Vegetation Index)
+#   - evalscripts/ndwi.js (Normalized Difference Water Index)
+#   - evalscripts/false_color_infrared.js (NIR visualization)
+evalscript_path: "evalscripts/true_color.js"
+
+# OPTION 1: Manually specify dates
+# List of dates to download (YYYY-MM-DD format)
+image_dates:
+  - "2024-07-15"
+  - "2024-08-20"
+
+# OPTION 2: Automatically find dates in a range (overrides image_dates if set)
+# Leave empty to use image_dates instead
+image_range:
+  start: ""  # e.g., "2024-01-01"
+  end: ""    # e.g., "2024-12-31"
+
+# For mosaic downloader only:
+# Output format: "tiff" or "jpeg"
+output_format: "tiff"
